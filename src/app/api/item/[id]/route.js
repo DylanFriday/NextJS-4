@@ -93,3 +93,25 @@ export async function PUT(req, { params }) {
         })
     }
 }
+export async function DELETE(req, { params }) {
+    const { id } = await params;
+
+    try {
+        const client = await getClientPromise();
+        const db = client.db("wad-01");
+        const result = await db.collection("item").deleteOne({ _id: new ObjectId(id) });
+        return NextResponse.json(result, {
+            headers: corsHeaders
+        });
+    }
+    catch (exception) {
+        console.log("exception", exception.toString());
+        const errorMsg = exception.toString();
+        return NextResponse.json({
+            message: errorMsg
+        }, {
+            status: 400,
+            headers: corsHeaders
+        })
+    }
+}
